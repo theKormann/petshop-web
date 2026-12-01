@@ -1,0 +1,373 @@
+/* ==========================================================================
+   FOLHA DE ESTILOS PRINCIPAL - PET AMIGO PETSHOP (FASE 2)
+   Disciplina: Fundamentos de Sistemas Web (PUCRS Online)
+   Descrição: Customizações visuais complementares ao Bootstrap 5,
+              incluindo paleta institucional, diagramação responsiva,
+              componentes dinâmicos e recursos de acessibilidade (Aula 7 a 10).
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. VARIÁVEIS DE TEMA E CONFIGURAÇÕES GLOBAIS
+   -------------------------------------------------------------------------- */
+:root {
+    --cor-primaria: #1b4f72;
+    --cor-secundaria: #148f77;
+    --cor-destaque: #e67e22;
+    --cor-destaque-hover: #d35400;
+    --cor-fundo: #f4f7f9;
+    --cor-superficie: #ffffff;
+    --cor-texto: #212529;
+    --cor-texto-suave: #566573;
+    --sombra-card: 0 4px 14px rgba(27, 79, 114, 0.08);
+    --sombra-card-hover: 0 10px 24px rgba(27, 79, 114, 0.16);
+    --raio-borda: 0.75rem;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px; /* Base alterada dinamicamente pelos botões A+ / A- */
+}
+
+body {
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    line-height: 1.6;
+}
+
+/* --------------------------------------------------------------------------
+   2. ACESSIBILIDADE: SKIP LINK, FOCO VISÍVEL E BARRA DE ACESSIBILIDADE (AULA 10)
+   -------------------------------------------------------------------------- */
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 1rem;
+    z-index: 2000;
+    background-color: var(--cor-destaque);
+    color: #ffffff;
+    padding: 0.65rem 1.2rem;
+    border-radius: 0.375rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+    top: 1rem;
+    outline: 3px solid #1b2631;
+}
+
+/* Destaque de foco por teclado para conformidade WCAG */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--cor-destaque) !important;
+    outline-offset: 2px;
+}
+
+/* Barra superior de acessibilidade e informações temporais */
+.barra-acessibilidade {
+    background-color: #0e2f44;
+    color: #ffffff;
+    font-size: 0.875rem;
+    border-bottom: 2px solid var(--cor-destaque);
+}
+
+.barra-acessibilidade .btn-acessibilidade {
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.25rem 0.6rem;
+    border-radius: 0.35rem;
+}
+
+/* --------------------------------------------------------------------------
+   3. CABEÇALHO E NAVEGAÇÃO PRINCIPAL (DIAGRAMAÇÃO BOOTSTRAP)
+   -------------------------------------------------------------------------- */
+.cabecalho-principal {
+    background: linear-gradient(135deg, var(--cor-primaria) 0%, #21618c 65%, var(--cor-secundaria) 100%);
+    color: #ffffff;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+}
+
+.cabecalho-principal .logo-petshop {
+    background-color: #ffffff;
+    border-radius: 0.65rem;
+    padding: 0.25rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    max-width: 220px;
+    height: auto;
+}
+
+.navbar-petshop {
+    background-color: rgba(14, 47, 68, 0.92);
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.navbar-petshop .nav-link {
+    color: #ecf0f1;
+    font-weight: 500;
+    padding: 0.65rem 1rem;
+    border-radius: 0.4rem;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.navbar-petshop .nav-link:hover,
+.navbar-petshop .nav-link.active {
+    background-color: var(--cor-destaque);
+    color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   4. WIDGETS TEMPORAIS (RELÓGIO, STATUS DA LOJA E PROMOÇÃO)
+   -------------------------------------------------------------------------- */
+.painel-temporal {
+    background-color: var(--cor-superficie);
+    border-left: 5px solid var(--cor-secundaria);
+    border-radius: var(--raio-borda);
+    box-shadow: var(--sombra-card);
+}
+
+.badge-status-aberto {
+    background-color: #1e8449;
+    color: #ffffff;
+}
+
+.badge-status-fechado {
+    background-color: #922b21;
+    color: #ffffff;
+}
+
+.contador-oferta {
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    color: var(--cor-destaque-hover);
+}
+
+/* --------------------------------------------------------------------------
+   5. CARROSSEL DE IMAGENS (AULAS 7 E 8)
+   -------------------------------------------------------------------------- */
+.carrossel-petshop {
+    border-radius: var(--raio-borda);
+    overflow: hidden;
+    box-shadow: var(--sombra-card-hover);
+    border: 1px solid rgba(27, 79, 114, 0.15);
+}
+
+.carrossel-petshop .carousel-item img {
+    width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+    background-color: #1b4f72;
+}
+
+.carrossel-petshop .carousel-caption {
+    background: rgba(14, 47, 68, 0.82);
+    border-radius: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    backdrop-filter: blur(4px);
+}
+
+/* --------------------------------------------------------------------------
+   6. CARDS DE PRODUTOS E SERVIÇOS
+   -------------------------------------------------------------------------- */
+.secao-titulo {
+    color: var(--cor-primaria);
+    border-bottom: 3px solid var(--cor-destaque);
+    display: inline-block;
+    padding-bottom: 0.35rem;
+    margin-bottom: 1.25rem;
+    font-weight: 700;
+}
+
+.card-petshop {
+    background-color: var(--cor-superficie);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: var(--raio-borda);
+    box-shadow: var(--sombra-card);
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+    height: 100%;
+}
+
+.card-petshop:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--sombra-card-hover);
+}
+
+.card-petshop .card-img-top {
+    background-color: #f8fafc;
+    padding: 0.75rem;
+    height: 210px;
+    object-fit: contain;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.preco-destaque {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--cor-secundaria);
+}
+
+.btn-pet-primario {
+    background-color: var(--cor-primaria);
+    border-color: var(--cor-primaria);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.btn-pet-primario:hover {
+    background-color: #154360;
+    border-color: #154360;
+    color: #ffffff;
+}
+
+.btn-pet-destaque {
+    background-color: var(--cor-destaque);
+    border-color: var(--cor-destaque);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.btn-pet-destaque:hover {
+    background-color: var(--cor-destaque-hover);
+    border-color: var(--cor-destaque-hover);
+    color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   7. FORMULÁRIOS E TABELAS
+   -------------------------------------------------------------------------- */
+.bloco-formulario {
+    background-color: var(--cor-superficie);
+    border-radius: var(--raio-borda);
+    box-shadow: var(--sombra-card);
+    border-top: 5px solid var(--cor-primaria);
+}
+
+.bloco-formulario fieldset {
+    border: 1px solid #d5dbdb;
+    border-radius: 0.5rem;
+    padding: 1.25rem;
+    margin-bottom: 1.5rem;
+    background-color: #fbfcfd;
+}
+
+.bloco-formulario legend {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--cor-primaria);
+    float: none;
+    width: auto;
+    padding: 0 0.6rem;
+}
+
+.resumo-agendamento {
+    background-color: #eafaf1;
+    border: 1px solid #82e0aa;
+    border-left: 5px solid var(--cor-secundaria);
+    border-radius: 0.5rem;
+}
+
+.tabela-petshop thead th {
+    background-color: var(--cor-primaria);
+    color: #ffffff;
+    vertical-align: middle;
+}
+
+/* --------------------------------------------------------------------------
+   8. RODAPÉ PADRONIZADO
+   -------------------------------------------------------------------------- */
+.rodape-principal {
+    background-color: #0e2f44;
+    color: #eaecee;
+    border-top: 4px solid var(--cor-destaque);
+}
+
+.rodape-principal a {
+    color: #f8c471;
+    text-decoration: none;
+}
+
+.rodape-principal a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+/* --------------------------------------------------------------------------
+   9. MODO ALTO CONTRASTE PARA ACESSIBILIDADE VISUAL (WCAG AAA - AULA 10)
+   -------------------------------------------------------------------------- */
+body.alto-contraste {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+}
+
+body.alto-contraste .barra-acessibilidade,
+body.alto-contraste .cabecalho-principal,
+body.alto-contraste .navbar-petshop,
+body.alto-contraste .rodape-principal,
+body.alto-contraste .painel-temporal,
+body.alto-contraste .card-petshop,
+body.alto-contraste .bloco-formulario,
+body.alto-contraste .bloco-formulario fieldset,
+body.alto-contraste .resumo-agendamento,
+body.alto-contraste .accordion-item,
+body.alto-contraste .accordion-button,
+body.alto-contraste .list-group-item,
+body.alto-contraste .bg-white,
+body.alto-contraste .bg-light {
+    background: #000000 !important;
+    background-color: #000000 !important;
+    color: #ffffff !important;
+    border: 2px solid #ffff00 !important;
+    box-shadow: none !important;
+}
+
+body.alto-contraste h1,
+body.alto-contraste h2,
+body.alto-contraste h3,
+body.alto-contraste h4,
+body.alto-contraste legend,
+body.alto-contraste .secao-titulo,
+body.alto-contraste .preco-destaque,
+body.alto-contraste .contador-oferta {
+    color: #ffff00 !important;
+}
+
+body.alto-contraste a,
+body.alto-contraste .nav-link {
+    color: #00ffff !important;
+    text-decoration: underline !important;
+}
+
+body.alto-contraste .nav-link.active,
+body.alto-contraste .btn-pet-primario,
+body.alto-contraste .btn-pet-destaque,
+body.alto-contraste .btn-primary,
+body.alto-contraste .btn-warning {
+    background-color: #ffff00 !important;
+    color: #000000 !important;
+    border-color: #ffff00 !important;
+    font-weight: 800 !important;
+}
+
+body.alto-contraste input,
+body.alto-contraste select,
+body.alto-contraste textarea {
+    background-color: #111111 !important;
+    color: #ffffff !important;
+    border: 2px solid #ffff00 !important;
+}
+
+body.alto-contraste .table,
+body.alto-contraste .table th,
+body.alto-contraste .table td {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+    border-color: #ffff00 !important;
+}
+
+body.alto-contraste .text-muted,
+body.alto-contraste .text-secondary {
+    color: #e5e5e5 !important;
+}

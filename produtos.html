@@ -3,424 +3,423 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Catálogo completo de produtos do Pet Amigo Petshop: Acessórios, Rações não perecíveis e Higiene e Limpeza.">
+    <meta name="description" content="Catálogo interativo de produtos do Pet Amigo Petshop: Acessórios, Rações Não Perecíveis e Higiene e Limpeza com filtros e acessibilidade.">
     <meta name="author" content="Matheus Kormann">
-    <title>Pet Amigo Petshop - Catálogo de Produtos</title>
+    <title>Pet Amigo Petshop - Catálogo de Produtos (Fase 2)</title>
+
+    <!-- Framework CSS Bootstrap 5.3.3 via CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+    <!-- Folha de estilos customizada -->
+    <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
 
-    <!-- CABEÇALHO DO SISTEMA WEB -->
-    <header>
-        <div>
-            <img src="imagens/logo-petshop.svg" alt="Logotipo oficial do Pet Amigo Petshop" width="260" height="104">
-            <h1>Pet Amigo - Catálogo Completo de Produtos</h1>
-            <p><em>Produtos selecionados das melhores marcas para a nutrição, higiene e diversão do seu animal.</em></p>
-            <p><strong>Loja Física:</strong> Rua dos Bichinhos, nº 123 - Bairro Petrópolis, Porto Alegre - RS</p>
+    <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
+    <div id="anunciador-acessibilidade" class="visually-hidden" aria-live="polite"></div>
+    <div id="container-avisos-temporarios" class="position-fixed top-0 end-0 p-3" style="z-index: 1080; max-width: 380px;"></div>
+
+    <!-- BARRA DE ACESSIBILIDADE E RELÓGIO -->
+    <div class="barra-acessibilidade py-2" role="region" aria-label="Barra de acessibilidade e horário em tempo real">
+        <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div class="d-flex flex-wrap align-items-center gap-2">
+                <span>🕒 <strong id="relogio-tempo-real">Carregando horário...</strong></span>
+                <span id="status-loja" class="badge bg-secondary">Verificando...</span>
+            </div>
+            <div class="d-flex flex-wrap align-items-center gap-1" role="group" aria-label="Controles de acessibilidade">
+                <button type="button" id="btn-alto-contraste" class="btn btn-outline-warning btn-acessibilidade" aria-pressed="false">🌓 Alto Contraste</button>
+                <button type="button" id="btn-fonte-diminuir" class="btn btn-outline-light btn-acessibilidade">A-</button>
+                <button type="button" id="btn-fonte-padrao" class="btn btn-outline-light btn-acessibilidade">A</button>
+                <button type="button" id="btn-fonte-aumentar" class="btn btn-outline-light btn-acessibilidade">A+</button>
+                <button type="button" id="btn-ler-pagina" class="btn btn-outline-info btn-acessibilidade" aria-pressed="false">🔊 Ouvir Página</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CABEÇALHO -->
+    <header class="cabecalho-principal">
+        <div class="container py-3">
+            <div class="row align-items-center gy-3">
+                <div class="col-md-3 text-center text-md-start">
+                    <img src="imagens/logo-petshop.svg"
+                         alt="Audiodescrição do logotipo: Selo retangular com uma patinha laranja à esquerda e o título Pet Amigo Petshop e Estética Animal."
+                         class="logo-petshop img-fluid" width="260" height="104">
+                </div>
+                <div class="col-md-9 text-center text-md-start">
+                    <h1 class="h2 fw-bold mb-1">Pet Amigo - Catálogo Completo de Produtos</h1>
+                    <p class="mb-1 fst-italic">Produtos selecionados das melhores marcas para a nutrição, higiene e diversão do seu animal.</p>
+                    <p class="mb-0 small"><strong>Loja Física:</strong> Rua dos Bichinhos, nº 123 - Bairro Petrópolis, Porto Alegre - RS</p>
+                </div>
+            </div>
         </div>
 
-        <!-- NAVEGAÇÃO PRINCIPAL DO SISTEMA -->
-        <nav aria-label="Menu Principal de Navegação">
-            <h2>Menu de Navegação</h2>
-            <ul>
-                <li><a href="index.html">Página Inicial (Home)</a></li>
-                <li><a href="produtos.html"><strong>Catálogo de Produtos (3 Categorias)</strong></a></li>
-                <li><a href="servicos.html">Serviços de Banho &amp; Tosa (Com e Sem Tele-Busca)</a></li>
-                <li><a href="ajuda.html">Central de Ajuda &amp; Manual do Sistema</a></li>
-            </ul>
+        <nav class="navbar navbar-expand-lg navbar-dark navbar-petshop" aria-label="Menu Principal de Navegação">
+            <div class="container">
+                <a class="navbar-brand d-lg-none fw-bold" href="index.html">Menu Pet Amigo</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
+                        aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menu de navegação">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menuPrincipal">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-1">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Página Inicial</a></li>
+                        <li class="nav-item"><a class="nav-link active" aria-current="page" href="produtos.html">Catálogo de Produtos (3 Categorias)</a></li>
+                        <li class="nav-item"><a class="nav-link" href="servicos.html">Cadastro, Banho &amp; Tosa (Tele-Busca)</a></li>
+                        <li class="nav-item"><a class="nav-link" href="ajuda.html">Central de Ajuda &amp; Acessibilidade</a></li>
+                    </ul>
+                    <a href="servicos.html#formulario-agendamento" class="btn btn-pet-destaque btn-sm">📅 Agendar Banho &amp; Tosa</a>
+                </div>
+            </div>
         </nav>
-        <hr>
     </header>
 
-    <!-- CONTEÚDO PRINCIPAL: CATÁLOGO DE PRODUTOS -->
-    <main>
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main id="conteudo-principal" class="container my-4">
 
-        <!-- SUMÁRIO INTERNO / ÂNCORAS RÁPIDAS -->
-        <nav aria-label="Navegação por Categorias de Produtos">
-            <h2>Navegue por Categoria de Produto:</h2>
-            <ul>
-                <li><a href="#categoria-acessorios">Ir para Categoria: Acessórios</a></li>
-                <li><a href="#categoria-racoes">Ir para Categoria: Rações Não Perecíveis</a></li>
-                <li><a href="#categoria-higiene">Ir para Categoria: Higiene e Limpeza</a></li>
-                <li><a href="#tabela-consolidada">Ir para Tabela Comparativa de Produtos e Preços</a></li>
-            </ul>
-        </nav>
+        <!-- PAINEL INTERATIVO: FILTROS, BUSCA E SIMULADOR DE ORÇAMENTO -->
+        <section aria-label="Filtros de catálogo e simulador de orçamento" class="card card-petshop p-3 mb-4">
+            <div class="row g-3 align-items-center">
+                <div class="col-lg-7">
+                    <h2 class="h5 fw-bold mb-2">Filtrar Produtos por Categoria</h2>
+                    <div class="d-flex flex-wrap gap-2" role="group" aria-label="Botões de filtro por categoria">
+                        <button type="button" class="btn btn-pet-primario btn-sm active btn-filtro-categoria" data-filtro="todos">Todos os Produtos</button>
+                        <button type="button" class="btn btn-outline-secondary btn-sm btn-filtro-categoria" data-filtro="acessorios">Acessórios</button>
+                        <button type="button" class="btn btn-outline-secondary btn-sm btn-filtro-categoria" data-filtro="racoes">Rações Não Perecíveis</button>
+                        <button type="button" class="btn btn-outline-secondary btn-sm btn-filtro-categoria" data-filtro="higiene">Higiene e Limpeza</button>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <label for="busca-produto" class="form-label fw-semibold mb-1">Buscar produto por palavra-chave:</label>
+                    <input type="search" id="busca-produto" class="form-control" placeholder="Ex: cama, salmão, shampoo, tapete...">
+                </div>
+            </div>
 
-        <hr>
+            <hr class="my-3">
 
-        <!-- CATEGORIA 1: ACESSÓRIOS -->
-        <section id="categoria-acessorios">
-            <h2>1. Categoria: Acessórios (Camas, Brinquedos e Artigos de Passeio)</h2>
-            <p>
-                Os acessórios oferecem conforto, bem-estar físico, estímulo cognitivo e segurança nas atividades diárias e passeios ao ar livre.
-            </p>
-
-            <!-- PRODUTO 1.1 -->
-            <article id="item-cama-nuvem">
-                <h3>1.1. Cama Nuvem Confort Ortopédica para Cães e Gatos (Tamanho G)</h3>
-                <figure>
-                    <img src="imagens/acessorio-cama-nuvem.svg" alt="Cama Nuvem Confort redonda e peluda na cor cinza" width="300" height="200">
-                    <figcaption>Figura 1: Cama Nuvem Confort Tamanho G com base antiderrapante</figcaption>
-                </figure>
-                <p>
-                    <strong>Descrição Completa:</strong> Projetada ergonomicamente em formato circular para simular a sensação de aconchego materno. O enchimento macio e denso em fibra siliconada alivia pontos de pressão muscular e articular, promovendo um sono reparador para pets idosos ou com displasia.
-                </p>
-                <dl>
-                    <dt><strong>Material de Fabricação:</strong></dt>
-                    <dd>Pelúcia antialérgica de pelo longo sintético (100% poliéster) e base em tecido oxford impermeável.</dd>
-                    <dt><strong>Dimensões e Peso:</strong></dt>
-                    <dd>Diâmetro total: 80 cm | Altura da borda: 20 cm | Peso aproximado: 1,8 kg.</dd>
-                    <dt><strong>Recomendação de Porte:</strong></dt>
-                    <dd>Cães de porte médio a grande (ex: Golden Retriever filhote, Cocker, Bulldog, Beagle) ou 2 gatos adultos.</dd>
-                    <dt><strong>Manutenção:</strong></dt>
-                    <dd>Capa com fecho em zíper reforçado para lavagem em máquina no ciclo delicado.</dd>
-                </dl>
-                <p><strong>Valor Unitário: R$ 149,90</strong></p>
-                <p><em>Disponibilidade: Pronta entrega na loja física ou entrega via delivery parceiro.</em></p>
-            </article>
-
-            <hr>
-
-            <!-- PRODUTO 1.2 -->
-            <article id="item-peitoral-guia">
-                <h3>1.2. Peitoral Antipuxão Ergonômico com Guia Reforçada (Tamanho M)</h3>
-                <figure>
-                    <img src="imagens/acessorio-peitoral-guia.svg" alt="Conjunto peitoral antitração com fitas refletivas e guia" width="300" height="200">
-                    <figcaption>Figura 2: Peitoral Antipuxão com engate peitoral e costura refletiva</figcaption>
-                </figure>
-                <p>
-                    <strong>Descrição Completa:</strong> Equipamento essencial para passeios tranquilos e educativos. O fecho peitoral frontal redireciona gentilmente a força do cão para a lateral quando ele tenta puxar, ensinando o animal a caminhar ao lado do tutor sem exercer pressão prejudicial sobre a traqueia ou garganta.
-                </p>
-                <dl>
-                    <dt><strong>Material de Fabricação:</strong></dt>
-                    <dd>Fita de poliamida de padrão militar de 25 mm, forro interno em neoprene acolchoado e respirável.</dd>
-                    <dt><strong>Dimensões e Ajuste:</strong></dt>
-                    <dd>Pescoço ajustável de 38 cm a 55 cm | Tórax ajustável de 48 cm a 70 cm | Guia com 1,50 metro de comprimento.</dd>
-                    <dt><strong>Ferragens:</strong></dt>
-                    <dd>Anéis em D de liga de zinco inoxidável e mosquetão giratório 360 graus com trava de rosca.</dd>
-                    <dt><strong>Segurança Noturna:</strong></dt>
-                    <dd>Costura com filamento altamente refletivo que brilha sob a incidência dos faróis dos veículos.</dd>
-                </dl>
-                <p><strong>Valor Unitário: R$ 89,90</strong></p>
-                <p><em>Disponibilidade: Pronta entrega nas cores Vermelho Rubi, Azul Marinho e Preto Ônix.</em></p>
-            </article>
-
-            <hr>
-
-            <!-- PRODUTO 1.3 (BÔNUS) -->
-            <article id="item-brinquedo-mordedor">
-                <h3>1.3. Brinquedo Mordedor Interativo Dispenser de Ração e Petiscos</h3>
-                <figure>
-                    <img src="imagens/acessorio-brinquedo-mordedor.svg" alt="Brinquedo mordedor interativo de borracha amarela e laranja" width="300" height="200">
-                    <figcaption>Figura 3: Mordedor Interativo Dispenser para enriquecimento ambiental</figcaption>
-                </figure>
-                <p>
-                    <strong>Descrição Completa:</strong> Brinquedo resistente em borracha termoplástica atóxica de grau alimentício. Possui ranhuras externas que massageiam a gengiva e auxiliam na redução mecânica do tártaro, além de cavidade central para inserção de grãos de ração, patê ou petiscos desidratados.
-                </p>
-                <dl>
-                    <dt><strong>Material de Fabricação:</strong></dt>
-                    <dd>Borracha natural termoplástica livre de BPA, ftalatos e chumbo.</dd>
-                    <dt><strong>Finalidade Comportamental:</strong></dt>
-                    <dd>Combate a ansiedade de separação, previne comportamentos destrutivos e estimula o raciocínio animal.</dd>
-                    <dt><strong>Dimensões:</strong></dt>
-                    <dd>Comprimento: 14 cm | Diâmetro: 7 cm | Peso: 240 gramas.</dd>
-                </dl>
-                <p><strong>Valor Unitário: R$ 45,50</strong></p>
-                <p><em>Disponibilidade: Pronta entrega na loja.</em></p>
-            </article>
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <span id="contador-produtos-visiveis" class="badge bg-info text-dark fs-6">9 produto(s) exibido(s)</span>
+                <div class="d-flex flex-wrap align-items-center gap-3">
+                    <span>🛒 <strong>Simulador de Orçamento:</strong> <span id="orcamento-qtd">0</span> item(ns) • Total: <strong id="orcamento-total" class="text-success">R$ 0,00</strong></span>
+                    <button type="button" id="btn-limpar-orcamento" class="btn btn-outline-danger btn-sm">Zerar Orçamento</button>
+                </div>
+            </div>
         </section>
 
-        <hr>
+        <!-- GRID DE PRODUTOS DAS 3 CATEGORIAS -->
+        <section aria-label="Lista de produtos por categoria" class="mb-5">
+            <h2 class="h3 secao-titulo">Produtos Disponíveis (3 Categorias)</h2>
 
-        <!-- CATEGORIA 2: RAÇÕES NÃO PERECÍVEIS -->
-        <section id="categoria-racoes">
-            <h2>2. Categoria: Rações Não Perecíveis (Alimentos Secos Balanceados)</h2>
-            <p>
-                Alimentos formulados cientificamente para atender a todas as exigências biológicas das diferentes espécies, fases da vida e portes.
-            </p>
+            <div class="row g-4">
+                <!-- ACESSÓRIO 1 -->
+                <div class="col-md-6 col-lg-4 item-produto" data-categoria="acessorios">
+                    <article class="card card-petshop">
+                        <img id="img-prod-cama" src="imagens/acessorio-cama-nuvem.svg" class="card-img-top"
+                             alt="Audiodescrição: Cama Nuvem Confort Ortopédica cinza em pelúcia de pelos longos com um cachorro pequeno deitado, tamanho G de 80 centímetros."
+                             width="320" height="220">
+                        <div class="card-body d-flex flex-column">
+                            <span class="badge bg-primary align-self-start mb-2">Acessórios</span>
+                            <h3 class="h5 card-title fw-bold">Cama Nuvem Confort Ortopédica (Tam G)</h3>
+                            <p class="card-text small">Pelúcia antialérgica de pelo longo, enchimento em fibra siliconada e base impermeável antiderrapante. Capa removível com zíper lavável em máquina.</p>
+                            <ul class="small ps-3 mb-3">
+                                <li><strong>Indicação:</strong> Cães e gatos até 25 kg</li>
+                                <li><strong>Diâmetro:</strong> 80 cm x 20 cm</li>
+                            </ul>
+                            <div class="mt-auto">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="preco-destaque">R$ 149,90</span>
+                                    <button type="button" class="btn btn-outline-secondary btn-sm btn-audiodescricao-img" data-img-id="img-prod-cama" title="Ouvir audiodescrição da imagem">🔊 Ouvir</button>
+                                </div>
+                                <button type="button" class="btn btn-pet-destaque w-100 btn-sm btn-adicionar-orcamento" data-nome="Cama Nuvem Confort Ortopédica" data-preco="149.90">
+                                    + Adicionar ao Orçamento
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
 
-            <!-- PRODUTO 2.1 -->
-            <article id="item-racao-caes">
-                <h3>2.1. Ração Seca Super Premium para Cães Adultos - Frango e Arroz (15 kg)</h3>
-                <figure>
-                    <img src="imagens/racao-caes-adultos.svg" alt="Saco de ração super premium 15kg para cães adultos sabor frango e arroz" width="300" height="200">
-                    <figcaption>Figura 4: Ração Super Premium Cães Adultos - Embalagem de 15 kg</figcaption>
-                </figure>
-                <p>
-                    <strong>Descrição Completa:</strong> Formulação nutricional nobre de digestibilidade superior a 88%. Desenvolvida sem ingredientes transgênicos, corantes ou aromatizantes químicos. Fornece aporte equilibrado de energia para cães ativos, fortalecendo a imunidade e as articulações.
-                </p>
-                <dl>
-                    <dt><strong>Níveis de Garantia por Kg:</strong></dt>
-                    <dd>Proteína Bruta (mín.): 260 g/kg (26%) | Extrato Etéreo (mín.): 150 g/kg (15%) | Cálcio (máx.): 14 g/kg | Fósforo (mín.): 8.000 mg/kg.</dd>
-                    <dt><strong>Ingredientes Funcionais:</strong></dt>
-                    <dd>Sulfato de Condroitina (300 mg/kg), Sulfato de Glicosamina (500 mg/kg), Ômega 3 (4.000 mg/kg) e Ômega 6 (25 g/kg).</dd>
-                    <dt><strong>Indicação:</strong></dt>
-                    <dd>Cães adultos de raças médias e grandes a partir de 12 meses de idade.</dd>
-                    <dt><strong>Validade e Armazenamento:</strong></dt>
-                    <dd>Validade de 18 meses. Manter na embalagem original bem lacrada em local fresco e arejado.</dd>
-                </dl>
-                <p><strong>Valor Unitário: R$ 229,90</strong></p>
-                <p><em>Disponibilidade: Pronta entrega com frete grátis para compras na loja física.</em></p>
-            </article>
+                <!-- ACESSÓRIO 2 -->
+                <div class="col-md-6 col-lg-4 item-produto" data-categoria="acessorios">
+                    <article class="card card-petshop">
+                        <img id="img-prod-peitoral" src="imagens/acessorio-peitoral-guia.svg" class="card-img-top"
+                             alt="Audiodescrição: Peitoral ergonômico vermelho antipuxão com argola metálica frontal para controle de passeio e guia de nylon reforçada."
+                             width="320" height="220">
+                        <div class="card-body d-flex flex-column">
+                            <span class="badge bg-primary align-self-start mb-2">Acessórios</span>
+                            <h3 class="h5 card-title fw-bold">Peitoral Antipuxão + Guia Reforçada (Tam M)</h3>
+                            <p class="card-text small">Fita de poliamida militar de 25 mm com forro respirável em neoprene e costura refletiva noturna. Engate frontal antitração com trava de 4 pontos.</p>
+                            <ul class="small ps-3 mb-3">
+                                <li><strong>Tórax ajustável:</strong> 48 cm a 70 cm</li>
+                                <li><strong>Guia inclusa:</strong> 1,50 m com mosquetão 360°</li>
+                            </ul>
+                            <div class="mt-auto">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="preco-destaque">R$ 89,90</span>
+                                    <button type="button" class="btn btn-outline-secondary btn-sm btn-audiodescricao-img" data-img-id="img-prod-peitoral" title="Ouvir audiodescrição da imagem">🔊 Ouvir</button>
+                                </div>
+                                <button type="button" class="btn btn-pet-destaque w-100 btn-sm btn-adicionar-orcamento" data-nome="Peitoral Antipuxão + Guia" data-preco="89.90">
+                                    + Adicionar ao Orçamento
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
 
-            <hr>
+                <!-- ACESSÓRIO 3 -->
+                <div class="col-md-6 col-lg-4 item-produto" data-categoria="acessorios">
+                    <article class="card card-petshop">
+                        <img id="img-prod-mordedor" src="imagens/acessorio-brinquedo-mordedor.svg" class="card-img-top"
+                             alt="Audiodescrição: Brinquedo mordedor interativo resistente em formato de osso estilizado nas cores amarelo e laranja para inserir ração e petiscos."
+                             width="320" height="220">
+                        <div class="card-body d-flex flex-column">
+                            <span class="badge bg-primary align-self-start mb-2">Acessórios</span>
+                            <h3 class="h5 card-title fw-bold">Brinquedo Mordedor Interativo Dispenser</h3>
+                            <p class="card-text small">Borracha natural termoplástica atóxica livre de BPA. Possui ranhuras que auxiliam na limpeza dentária e cavidade para petiscos.</p>
+                            <ul class="small ps-3 mb-3">
+                                <li><strong>Benefício:</strong> Combate estresse e ansiedade</li>
+                                <li><strong>Dimensões:</strong> 14 cm x 7 cm (240 g)</li>
+                            </ul>
+                            <div class="mt-auto">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="preco-destaque">R$ 45,50</span>
+                                    <button type="button" class="btn btn-outline-secondary btn-sm btn-audiodescricao-img" data-img-id="img-prod-mordedor" title="Ouvir audiodescrição da imagem">🔊 Ouvir</button>
+                                </div>
+                                <button type="button" class="btn btn-pet-destaque w-100 btn-sm btn-adicionar-orcamento" data-nome="Mordedor Interativo Dispenser" data-preco="45.50">
+                                    + Adicionar ao Orçamento
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
 
-            <!-- PRODUTO 2.2 -->
-            <article id="item-racao-gatos">
-                <h3>2.2. Ração Seca Premium Especial para Gatos Castrados - Salmão (3 kg)</h3>
-                <figure>
-                    <img src="imagens/racao-gatos-castrados.svg" alt="Pacote de ração para felinos castrados sabor salmão 3kg" width="300" height="200">
-                    <figcaption>Figura 5: Ração Gatos Castrados Salmão 3 kg - Saúde Renal e Peso Ideal</figcaption>
-                </figure>
-                <p>
-                    <strong>Descrição Completa:</strong> Criada especificamente para o metabolismo desacelerado dos gatos após a castração. Conta com níveis controlados de calorias, alta concentração de fibras funcionais que auxiliam na eliminação natural de bolas de pelos pelas fezes e controle do pH urinário (entre 6,2 e 6,8).
-                </p>
-                <dl>
-                    <dt><strong>Níveis de Garantia por Kg:</strong></dt>
-                    <dd>Proteína Bruta (mín.): 340 g/kg (34%) | Extrato Etéreo (mín.): 100 g/kg (10%) | Matéria Fibrosa (máx.): 45 g/kg (4,5%).</dd>
-                    <dt><strong>Suplementação Especial:</strong></dt>
-                    <dd>Taurina (1.500 mg/kg) para suporte visual e cardíaco, L-Carnitina (250 mg/kg) para queima de gorduras corporais.</dd>
-                    <dt><strong>Indicação:</strong></dt>
-                    <dd>Gatos jovens e adultos castrados a partir dos 6 meses de vida.</dd>
-                    <dt><strong>Validade e Armazenamento:</strong></dt>
-                    <dd>Validade de 18 meses. Sistema abre-e-fecha zip hermético.</dd>
-                </dl>
-                <p><strong>Valor Unitário: R$ 78,90</strong></p>
-                <p><em>Disponibilidade: Pronta entrega na loja física.</em></p>
-            </article>
+                <!-- RAÇÃO 1 -->
+                <div class="col-md-6 col-lg-4 item-produto" data-categoria="racoes">
+                    <article class="card card-petshop">
+                        <img id="img-prod-racao-caes" src="imagens/racao-caes-adultos.svg" class="card-img-top"
+                             alt="Audiodescrição: Saco azul de ração seca Super Premium de 15 quilogramas para cães adultos sabor frango e arroz sem corantes artificiais."
+                             width="320" height="220">
+                        <div class="card-body d-flex flex-column">
+                            <span class="badge bg-success align-self-start mb-2">Rações Não Perecíveis</span>
+                            <h3 class="h5 card-title fw-bold">Ração Super Premium Cães Adultos (15 kg)</h3>
+                            <p class="card-text small">Alimento seco completo de frango desidratado e arroz integral. Digestibilidade superior a 88%, com condroitina, glicosamina e ômegas 3 e 6.</p>
+                            <ul class="small ps-3 mb-3">
+                                <li><strong>Proteína Bruta:</strong> 26% (260 g/kg)</li>
+                                <li><strong>Validade:</strong> 18 meses (fecho zip lock)</li>
+                            </ul>
+                            <div class="mt-auto">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="preco-destaque">R$ 229,90</span>
+                                    <button type="button" class="btn btn-outline-secondary btn-sm btn-audiodescricao-img" data-img-id="img-prod-racao-caes" title="Ouvir audiodescrição da imagem">🔊 Ouvir</button>
+                                </div>
+                                <button type="button" class="btn btn-pet-destaque w-100 btn-sm btn-adicionar-orcamento" data-nome="Ração Super Premium Cães 15kg" data-preco="229.90">
+                                    + Adicionar ao Orçamento
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
 
-            <hr>
+                <!-- RAÇÃO 2 -->
+                <div class="col-md-6 col-lg-4 item-produto" data-categoria="racoes">
+                    <article class="card card-petshop">
+                        <img id="img-prod-racao-gatos" src="imagens/racao-gatos-castrados.svg" class="card-img-top"
+                             alt="Audiodescrição: Embalagem roxa de ração seca Premium de 3 quilogramas para gatos castrados sabor salmão com controle do pH urinário."
+                             width="320" height="220">
+                        <div class="card-body d-flex flex-column">
+                            <span class="badge bg-success align-self-start mb-2">Rações Não Perecíveis</span>
+                            <h3 class="h5 card-title fw-bold">Ração Premium Gatos Castrados - Salmão (3 kg)</h3>
+                            <p class="card-text small">Fórmula com calorias reduzidas, L-carnitina para controle de peso, taurina e controle rigoroso do pH urinário (6,2 a 6,8) contra cálculos renais.</p>
+                            <ul class="small ps-3 mb-3">
+                                <li><strong>Proteína Bruta:</strong> 34% (340 g/kg)</li>
+                                <li><strong>Validade:</strong> 18 meses em local seco</li>
+                            </ul>
+                            <div class="mt-auto">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="preco-destaque">R$ 78,90</span>
+                                    <button type="button" class="btn btn-outline-secondary btn-sm btn-audiodescricao-img" data-img-id="img-prod-racao-gatos" title="Ouvir audiodescrição da imagem">🔊 Ouvir</button>
+                                </div>
+                                <button type="button" class="btn btn-pet-destaque w-100 btn-sm btn-adicionar-orcamento" data-nome="Ração Gatos Castrados 3kg" data-preco="78.90">
+                                    + Adicionar ao Orçamento
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
 
-            <!-- PRODUTO 2.3 (BÔNUS) -->
-            <article id="item-racao-filhotes">
-                <h3>2.3. Ração Seca Premium Filhotes Todas as Raças - Carne e Vegetais (10,1 kg)</h3>
-                <figure>
-                    <img src="imagens/racao-filhotes.svg" alt="Saco de ração para cães filhotes de todas as raças 10,1kg" width="300" height="200">
-                    <figcaption>Figura 6: Ração Filhotes com DHA para suporte cognitivo e crescimento ósseo</figcaption>
-                </figure>
-                <p>
-                    <strong>Descrição Completa:</strong> Nutrição completa para a primeira fase de crescimento (do desmame até 12 meses). Grãos pequenos e fáceis de mastigar, enriquecidos com leite em pó desnatado, prebióticos MOS e óleo de peixe fonte de DHA para o desenvolvimento cerebral.
-                </p>
-                <dl>
-                    <dt><strong>Níveis de Garantia por Kg:</strong></dt>
-                    <dd>Proteína Bruta: 280 g/kg (28%) | Cálcio balanceado para formação esquelética firme.</dd>
-                    <dt><strong>Peso e Apresentação:</strong></dt>
-                    <dd>Embalagem de 10,1 kg com barreira de umidade e oxigênio.</dd>
-                    <dt><strong>Validade:</strong></dt>
-                    <dd>Validade de 18 meses da fabricação.</dd>
-                </dl>
-                <p><strong>Valor Unitário: R$ 139,00</strong></p>
-                <p><em>Disponibilidade: Pronta entrega na loja.</em></p>
-            </article>
+                <!-- RAÇÃO 3 -->
+                <div class="col-md-6 col-lg-4 item-produto" data-categoria="racoes">
+                    <article class="card card-petshop">
+                        <img id="img-prod-racao-filhotes" src="imagens/racao-filhotes.svg" class="card-img-top"
+                             alt="Audiodescrição: Pacote verde de ração seca Premium de 10,1 quilogramas para cães filhotes sabor carne e vegetais enriquecida com DHA e cálcio."
+                             width="320" height="220">
+                        <div class="card-body d-flex flex-column">
+                            <span class="badge bg-success align-self-start mb-2">Rações Não Perecíveis</span>
+                            <h3 class="h5 card-title fw-bold">Ração Premium Filhotes Todas as Raças (10,1 kg)</h3>
+                            <p class="card-text small">Grãos pequenos e fáceis de mastigar para filhotes até 12 meses. Enriquecida com prebióticos MOS, cálcio balanceado e DHA.</p>
+                            <ul class="small ps-3 mb-3">
+                                <li><strong>Proteína Bruta:</strong> 28% (280 g/kg)</li>
+                                <li><strong>Validade:</strong> 18 meses</li>
+                            </ul>
+                            <div class="mt-auto">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="preco-destaque">R$ 139,00</span>
+                                    <button type="button" class="btn btn-outline-secondary btn-sm btn-audiodescricao-img" data-img-id="img-prod-racao-filhotes" title="Ouvir audiodescrição da imagem">🔊 Ouvir</button>
+                                </div>
+                                <button type="button" class="btn btn-pet-destaque w-100 btn-sm btn-adicionar-orcamento" data-nome="Ração Filhotes 10,1kg" data-preco="139.00">
+                                    + Adicionar ao Orçamento
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- HIGIENE 1 -->
+                <div class="col-md-6 col-lg-4 item-produto" data-categoria="higiene">
+                    <article class="card card-petshop">
+                        <img id="img-prod-tapete" src="imagens/higiene-tapete-higienico.svg" class="card-img-top"
+                             alt="Audiodescrição: Tapete higiênico descartável de 80 por 60 centímetros em camadas cinzas com carvão ativado neutralizador de odores, pacote com 30 unidades."
+                             width="320" height="220">
+                        <div class="card-body d-flex flex-column">
+                            <span class="badge bg-info text-dark align-self-start mb-2">Higiene e Limpeza</span>
+                            <h3 class="h5 card-title fw-bold">Tapete Higiênico Carvão Ativado (30 un.)</h3>
+                            <p class="card-text small">6 camadas de proteção com carvão ativado de bambu que retém até 1,2 litro, neutraliza o odor de amônia e disfarça manchas amarelas.</p>
+                            <ul class="small ps-3 mb-3">
+                                <li><strong>Medidas:</strong> 80 cm x 60 cm</li>
+                                <li><strong>Fixação:</strong> Fitas adesivas nos 4 cantos</li>
+                            </ul>
+                            <div class="mt-auto">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="preco-destaque">R$ 69,90</span>
+                                    <button type="button" class="btn btn-outline-secondary btn-sm btn-audiodescricao-img" data-img-id="img-prod-tapete" title="Ouvir audiodescrição da imagem">🔊 Ouvir</button>
+                                </div>
+                                <button type="button" class="btn btn-pet-destaque w-100 btn-sm btn-adicionar-orcamento" data-nome="Tapete Higiênico Carvão Ativado" data-preco="69.90">
+                                    + Adicionar ao Orçamento
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- HIGIENE 2 -->
+                <div class="col-md-6 col-lg-4 item-produto" data-categoria="higiene">
+                    <article class="card card-petshop">
+                        <img id="img-prod-shampoo" src="imagens/higiene-shampoo-pet.svg" class="card-img-top"
+                             alt="Audiodescrição: Frasco verde-água de 500 mililitros com válvula pump de shampoo neutro hipoalergênico e condicionador 2 em 1 para cães e gatos."
+                             width="320" height="220">
+                        <div class="card-body d-flex flex-column">
+                            <span class="badge bg-info text-dark align-self-start mb-2">Higiene e Limpeza</span>
+                            <h3 class="h5 card-title fw-bold">Shampoo Hipoalergênico 2 em 1 (500 ml)</h3>
+                            <p class="card-text small">Com extratos naturais de aveia coloidal e camomila. Limpa suavemente, facilita a escovação e protege peles sensíveis com pH fisiológico.</p>
+                            <ul class="small ps-3 mb-3">
+                                <li><strong>Fórmula limpa:</strong> 0% sulfatos pesados e parabenos</li>
+                                <li><strong>Indicação:</strong> Cães e gatos (3+ meses)</li>
+                            </ul>
+                            <div class="mt-auto">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="preco-destaque">R$ 34,90</span>
+                                    <button type="button" class="btn btn-outline-secondary btn-sm btn-audiodescricao-img" data-img-id="img-prod-shampoo" title="Ouvir audiodescrição da imagem">🔊 Ouvir</button>
+                                </div>
+                                <button type="button" class="btn btn-pet-destaque w-100 btn-sm btn-adicionar-orcamento" data-nome="Shampoo Hipoalergênico 500ml" data-preco="34.90">
+                                    + Adicionar ao Orçamento
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- HIGIENE 3 -->
+                <div class="col-md-6 col-lg-4 item-produto" data-categoria="higiene">
+                    <article class="card card-petshop">
+                        <img id="img-prod-fraldas" src="imagens/higiene-fraldas-pet.svg" class="card-img-top"
+                             alt="Audiodescrição: Fralda descartável anatômica azul clara para cães tamanho M com orifício para cauda e abas ajustáveis, pacote com 12 unidades."
+                             width="320" height="220">
+                        <div class="card-body d-flex flex-column">
+                            <span class="badge bg-info text-dark align-self-start mb-2">Higiene e Limpeza</span>
+                            <h3 class="h5 card-title fw-bold">Fraldas Anatômicas Descartáveis (12 un. - M)</h3>
+                            <p class="card-text small">Indicadas para cio, pós-operatório e incontinência urinária. Possuem orifício anatômico para a cauda e fechos reposicionáveis que não puxam pelos.</p>
+                            <ul class="small ps-3 mb-3">
+                                <li><strong>Tamanho M:</strong> Cães de 5 kg a 11 kg</li>
+                                <li><strong>Cintura:</strong> 35 cm a 48 cm</li>
+                            </ul>
+                            <div class="mt-auto">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="preco-destaque">R$ 42,90</span>
+                                    <button type="button" class="btn btn-outline-secondary btn-sm btn-audiodescricao-img" data-img-id="img-prod-fraldas" title="Ouvir audiodescrição da imagem">🔊 Ouvir</button>
+                                </div>
+                                <button type="button" class="btn btn-pet-destaque w-100 btn-sm btn-adicionar-orcamento" data-nome="Fraldas Anatômicas 12 un." data-preco="42.90">
+                                    + Adicionar ao Orçamento
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
         </section>
 
-        <hr>
-
-        <!-- CATEGORIA 3: HIGIENE E LIMPEZA -->
-        <section id="categoria-higiene">
-            <h2>3. Categoria: Produtos de Higiene e Limpeza Pet</h2>
-            <p>
-                Produtos desenvolvidos com pH neutro e ativos seguros para garantir o asseio do animal e a desinfecção sem riscos da residência.
-            </p>
-
-            <!-- PRODUTO 3.1 -->
-            <article id="item-tapete-higienico">
-                <h3>3.1. Tapete Higiênico Descartável Carvão Ativado Ultra Absorvente (30 unidades)</h3>
-                <figure>
-                    <img src="imagens/higiene-tapete-higienico.svg" alt="Tapete higiênico descartável 80x60 com tecnologia de carvão ativado" width="300" height="200">
-                    <figcaption>Figura 7: Tapete Higiênico Carvão Ativado Pacote com 30 unidades</figcaption>
-                </figure>
-                <p>
-                    <strong>Descrição Completa:</strong> Tapete sanitário descartável com sistema multicamadas de alta absorção. O pó de carvão de bambu ativado retém a umidade instantaneamente, transforma a urina em gel seco em menos de 30 segundos e neutraliza completamente os gases malcheirosos.
-                </p>
-                <dl>
-                    <dt><strong>Dimensões:</strong></dt>
-                    <dd>80 cm de comprimento x 60 cm de largura (Área de absorção de 70 cm x 50 cm).</dd>
-                    <dt><strong>Capacidade de Retenção:</strong></dt>
-                    <dd>Retém até 1,2 litro de urina sem extravasamento, ideal para até 48 horas de uso por pet pequeno.</dd>
-                    <dt><strong>Estrutura:</strong></dt>
-                    <dd>6 camadas: filme protetor anti-rasgo, tecido de carvão, celulose virgem, polímero superabsorvente (SAP), papel estrutural e filme plástico inferior com fitas colantes.</dd>
-                </dl>
-                <p><strong>Valor Unitário: R$ 69,90</strong></p>
-                <p><em>Disponibilidade: Pronta entrega na loja física.</em></p>
-            </article>
-
-            <hr>
-
-            <!-- PRODUTO 3.2 -->
-            <article id="item-shampoo-pet">
-                <h3>3.2. Shampoo Neutro Hipoalergênico &amp; Condicionador 2 em 1 (500 ml)</h3>
-                <figure>
-                    <img src="imagens/higiene-shampoo-pet.svg" alt="Frasco de shampoo neutro 2 em 1 hipoalergênico para cães e gatos 500ml" width="300" height="200">
-                    <figcaption>Figura 8: Shampoo Hipoalergênico 2 em 1 com extrato vegetal de camomila e aveia</figcaption>
-                </figure>
-                <p>
-                    <strong>Descrição Completa:</strong> Formulado com tensoativos suaves biodegradáveis e extratos botânicos de aveia coloidal e camomila. Limpa suavemente, restaura o brilho natural dos pelos, previne o ressecamento da pele e reduz coceiras e irritações causadas por agentes ambientais.
-                </p>
-                <dl>
-                    <dt><strong>Indicação:</strong></dt>
-                    <dd>Cães e gatos de todas as raças, idades e tipos de pelagem (inclusive pets de pele sensível).</dd>
-                    <dt><strong>Volume:</strong></dt>
-                    <dd>Frasco econômico de 500 ml com válvula dosadora anticontaminação.</dd>
-                    <dt><strong>Livre de Tóxicos:</strong></dt>
-                    <dd>0% sulfatos pesados, 0% parabenos, 0% petrolatos, 0% corantes artificiais e pH fisiológico (6,5 a 7,2).</dd>
-                </dl>
-                <p><strong>Valor Unitário: R$ 34,90</strong></p>
-                <p><em>Disponibilidade: Pronta entrega na loja física.</em></p>
-            </article>
-
-            <hr>
-
-            <!-- PRODUTO 3.3 (BÔNUS) -->
-            <article id="item-fraldas-pet">
-                <h3>3.3. Fraldas Descartáveis Anatômicas para Cães (Pacote com 12 unidades - Tamanho M)</h3>
-                <figure>
-                    <img src="imagens/higiene-fraldas-pet.svg" alt="Fraldas descartáveis para cães com corte anatômico para cauda" width="300" height="200">
-                    <figcaption>Figura 9: Fralda Descartável Anatômica com fecho reposicionável</figcaption>
-                </figure>
-                <p>
-                    <strong>Descrição Completa:</strong> Fralda descartável de uso veterinário indicada para cadelas durante o período do cio, animais idosos com incontinência urinária ou pós-operatório ortopédico/abdominal. Possui formato anatômico exclusivo com orifício para cauda e elásticos macios que não repuxam os pelos.
-                </p>
-                <dl>
-                    <dt><strong>Tamanho M:</strong></dt>
-                    <dd>Indicada para cães entre 5 kg e 11 kg com circunferência abdominal de 35 cm a 48 cm.</dd>
-                    <dt><strong>Apresentação:</strong></dt>
-                    <dd>Pacote lacrado com 12 unidades descartáveis.</dd>
-                    <dt><strong>Fecho Ajustável:</strong></dt>
-                    <dd>Abas adesivas tipo velcro reposicionáveis que colam e descolam sem perder a aderência.</dd>
-                </dl>
-                <p><strong>Valor Unitário: R$ 42,90</strong></p>
-                <p><em>Disponibilidade: Pronta entrega na loja física.</em></p>
-            </article>
-        </section>
-
-        <hr>
-
-        <!-- TABELA CONSOLIDADA DE TODOS OS PRODUTOS DO SISTEMA -->
+        <!-- TABELA CONSOLIDADA DE TODOS OS PRODUTOS -->
         <section id="tabela-consolidada">
-            <h2>Quadro Consolidado de Produtos e Valores</h2>
-            <p>Abaixo apresentamos a relação completa de todos os produtos do catálogo para consulta rápida e comparação:</p>
-
-            <table border="1" cellpadding="8" cellspacing="0">
-                <caption>Relação Geral de Produtos do Pet Amigo Petshop (Fase 1)</caption>
-                <thead>
-                    <tr>
-                        <th scope="col">Código</th>
-                        <th scope="col">Categoria</th>
-                        <th scope="col">Nome do Produto</th>
-                        <th scope="col">Indicação Principal</th>
-                        <th scope="col">Apresentação / Medida</th>
-                        <th scope="col">Valor Unitário</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>AC-001</td>
-                        <td>Acessórios</td>
-                        <td>Cama Nuvem Confort Ortopédica</td>
-                        <td>Cães e gatos médios/grandes</td>
-                        <td>Diâmetro 80 cm</td>
-                        <td>R$ 149,90</td>
-                    </tr>
-                    <tr>
-                        <td>AC-002</td>
-                        <td>Acessórios</td>
-                        <td>Peitoral Antipuxão + Guia 1,5m</td>
-                        <td>Passeio seguro antitração</td>
-                        <td>Tórax 48-70 cm (Tam M)</td>
-                        <td>R$ 89,90</td>
-                    </tr>
-                    <tr>
-                        <td>AC-003</td>
-                        <td>Acessórios</td>
-                        <td>Mordedor Interativo Dispenser</td>
-                        <td>Enriquecimento mental e mastigação</td>
-                        <td>Comprimento 14 cm</td>
-                        <td>R$ 45,50</td>
-                    </tr>
-                    <tr>
-                        <td>RC-101</td>
-                        <td>Rações Não Perecíveis</td>
-                        <td>Ração Super Premium Cães Adultos</td>
-                        <td>Nutrição completa frango e arroz</td>
-                        <td>Saco 15 kg</td>
-                        <td>R$ 229,90</td>
-                    </tr>
-                    <tr>
-                        <td>RC-102</td>
-                        <td>Rações Não Perecíveis</td>
-                        <td>Ração Premium Gatos Castrados</td>
-                        <td>Saúde urinária e peso sabor salmão</td>
-                        <td>Pacote 3 kg</td>
-                        <td>R$ 78,90</td>
-                    </tr>
-                    <tr>
-                        <td>RC-103</td>
-                        <td>Rações Não Perecíveis</td>
-                        <td>Ração Premium Filhotes Todas as Raças</td>
-                        <td>Desenvolvimento e crescimento com DHA</td>
-                        <td>Saco 10,1 kg</td>
-                        <td>R$ 139,00</td>
-                    </tr>
-                    <tr>
-                        <td>HG-201</td>
-                        <td>Higiene e Limpeza</td>
-                        <td>Tapete Higiênico Carvão Ativado</td>
-                        <td>Absorção rápida e anti-odor</td>
-                        <td>Pacote 30 unidades (80x60cm)</td>
-                        <td>R$ 69,90</td>
-                    </tr>
-                    <tr>
-                        <td>HG-202</td>
-                        <td>Higiene e Limpeza</td>
-                        <td>Shampoo Hipoalergênico &amp; Condicionador</td>
-                        <td>Banho suave e hidratante pele sensível</td>
-                        <td>Frasco dosador 500 ml</td>
-                        <td>R$ 34,90</td>
-                    </tr>
-                    <tr>
-                        <td>HG-203</td>
-                        <td>Higiene e Limpeza</td>
-                        <td>Fraldas Descartáveis Anatômicas Pet</td>
-                        <td>Cio, pós-operatório e incontinência</td>
-                        <td>Pacote 12 unidades (Tam M)</td>
-                        <td>R$ 42,90</td>
-                    </tr>
-                </tbody>
-            </table>
+            <h2 class="h3 secao-titulo">Quadro Consolidado de Produtos e Valores</h2>
+            <div class="table-responsive shadow-sm rounded bg-white p-3">
+                <table class="table table-striped table-hover align-middle tabela-petshop mb-0">
+                    <caption class="caption-top fw-bold">Relação Geral de Produtos do Pet Amigo Petshop</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Código</th>
+                            <th scope="col">Categoria</th>
+                            <th scope="col">Produto</th>
+                            <th scope="col">Apresentação</th>
+                            <th scope="col">Valor</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>AC-001</td><td>Acessórios</td><td>Cama Nuvem Confort Ortopédica</td><td>Diâmetro 80 cm (Tam G)</td><td>R$ 149,90</td></tr>
+                        <tr><td>AC-002</td><td>Acessórios</td><td>Peitoral Antipuxão + Guia 1,5 m</td><td>Tórax 48-70 cm (Tam M)</td><td>R$ 89,90</td></tr>
+                        <tr><td>AC-003</td><td>Acessórios</td><td>Brinquedo Mordedor Interativo Dispenser</td><td>14 cm x 7 cm</td><td>R$ 45,50</td></tr>
+                        <tr><td>RC-101</td><td>Rações Não Perecíveis</td><td>Ração Super Premium Cães Adultos</td><td>Saco 15 kg</td><td>R$ 229,90</td></tr>
+                        <tr><td>RC-102</td><td>Rações Não Perecíveis</td><td>Ração Premium Gatos Castrados Salmão</td><td>Pacote 3 kg</td><td>R$ 78,90</td></tr>
+                        <tr><td>RC-103</td><td>Rações Não Perecíveis</td><td>Ração Premium Filhotes Todas as Raças</td><td>Saco 10,1 kg</td><td>R$ 139,00</td></tr>
+                        <tr><td>HG-201</td><td>Higiene e Limpeza</td><td>Tapete Higiênico Carvão Ativado</td><td>30 unidades (80x60 cm)</td><td>R$ 69,90</td></tr>
+                        <tr><td>HG-202</td><td>Higiene e Limpeza</td><td>Shampoo Hipoalergênico &amp; Condicionador</td><td>Frasco 500 ml</td><td>R$ 34,90</td></tr>
+                        <tr><td>HG-203</td><td>Higiene e Limpeza</td><td>Fraldas Descartáveis Anatômicas Pet</td><td>12 unidades (Tam M)</td><td>R$ 42,90</td></tr>
+                    </tbody>
+                </table>
+            </div>
         </section>
 
     </main>
 
-    <hr>
-
-    <!-- RODAPÉ DO SISTEMA WEB -->
-    <footer>
-        <section id="contato-produtos">
-            <h3>Atendimento ao Cliente e Encomendas</h3>
-            <address>
-                <p><strong>Pet Amigo Petshop &amp; Centro de Estética Animal Ltda.</strong></p>
-                <p><strong>Endereço:</strong> Rua dos Bichinhos, nº 123 - Bairro Petrópolis, Porto Alegre - RS, CEP: 90690-000</p>
-                <p><strong>Central Telefônica:</strong> (51) 3344-5566 | <strong>WhatsApp:</strong> (51) 98765-4321</p>
-                <p><strong>E-mail:</strong> <a href="mailto:comercial@petamigo.com.br">comercial@petamigo.com.br</a></p>
-            </address>
-        </section>
-
-        <nav aria-label="Navegação secundária do rodapé">
-            <h3>Menu do Sistema</h3>
-            <ul>
-                <li><a href="index.html">Página Inicial</a></li>
-                <li><a href="produtos.html">Catálogo de Produtos</a></li>
-                <li><a href="servicos.html">Serviços de Banho, Tosa e Tele-Busca</a></li>
-                <li><a href="ajuda.html">Central de Ajuda e Manual de Uso</a></li>
-            </ul>
-        </nav>
-
-        <section id="autoria-produtos">
-            <p><strong>Projeto da Disciplina:</strong> Fundamentos WEB - Fase 1 (Construção semântica em HTML puro)</p>
-            <p><strong>Instituição:</strong> Graduação PUCRS Online | <strong>Estudante:</strong> Matheus Kormann | <strong>Ano Letivo:</strong> 2026</p>
-            <p><small>&copy; 2026 Pet Amigo Petshop. Todos os direitos reservados.</small></p>
-        </section>
+    <!-- RODAPÉ -->
+    <footer class="rodape-principal py-4 mt-5">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-md-5">
+                    <h3 class="h5 fw-bold text-warning">Atendimento ao Cliente e Encomendas</h3>
+                    <address class="mb-0 small">
+                        <p class="mb-1"><strong>Pet Amigo Petshop &amp; Centro de Estética Animal Ltda.</strong></p>
+                        <p class="mb-1">Rua dos Bichinhos, nº 123 - Bairro Petrópolis, Porto Alegre - RS, CEP: 90690-000</p>
+                        <p class="mb-1">Telefone: (51) 3344-5566 | WhatsApp: (51) 98765-4321</p>
+                        <p class="mb-0">E-mail: <a href="mailto:comercial@petamigo.com.br">comercial@petamigo.com.br</a></p>
+                    </address>
+                </div>
+                <div class="col-md-3">
+                    <h3 class="h5 fw-bold text-warning">Mapa do Site</h3>
+                    <ul class="list-unstyled small mb-0">
+                        <li><a href="index.html">Página Inicial</a></li>
+                        <li><a href="produtos.html">Catálogo de Produtos</a></li>
+                        <li><a href="servicos.html">Cadastro e Agendamento</a></li>
+                        <li><a href="ajuda.html">Central de Ajuda &amp; Acessibilidade</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 small">
+                    <h3 class="h5 fw-bold text-warning">Informações Acadêmicas</h3>
+                    <p class="mb-1"><strong>Disciplina:</strong> Fundamentos de Sistemas Web – Fase 2</p>
+                    <p class="mb-1"><strong>Instituição:</strong> Graduação PUCRS Online</p>
+                    <p class="mb-1"><strong>Estudante:</strong> Matheus Kormann | <strong>Ano:</strong> 2026</p>
+                    <p class="mb-0">&copy; 2026 Pet Amigo Petshop. Projeto acadêmico.</p>
+                </div>
+            </div>
+        </div>
     </footer>
 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+    <script src="js/scripts.js"></script>
 </body>
 </html>

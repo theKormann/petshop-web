@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420">
+  <defs>
+    <linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1b4f72"/>
+      <stop offset="55%" stop-color="#2874a6"/>
+      <stop offset="100%" stop-color="#1abc9c"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="420" fill="url(#bg1)"/>
+  <!-- Decorative circles -->
+  <circle cx="1020" cy="80" r="140" fill="#ffffff" opacity="0.08"/>
+  <circle cx="940" cy="270" r="190" fill="#ffffff" opacity="0.06"/>
+  <circle cx="140" cy="360" r="110" fill="#f39c12" opacity="0.14"/>
+  <!-- Feed bag icon -->
+  <g transform="translate(820, 75)">
+    <polygon points="30,10 170,10 185,220 15,220" rx="10" fill="#f39c12" stroke="#ffffff" stroke-width="4"/>
+    <rect x="40" y="55" width="120" height="100" rx="8" fill="#ffffff"/>
+    <text x="100" y="95" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#1b4f72">SUPER</text>
+    <text x="100" y="122" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#d35400">PREMIUM</text>
+    <circle cx="100" cy="142" r="9" fill="#27ae60"/>
+    <text x="100" y="195" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#ffffff">NUTRIÇÃO</text>
+  </g>
+  <!-- Paw icon -->
+  <g transform="translate(1030, 185)" fill="#fdebd0">
+    <circle cx="45" cy="65" r="24"/>
+    <circle cx="15" cy="28" r="13"/>
+    <circle cx="45" cy="12" r="13"/>
+    <circle cx="75" cy="28" r="13"/>
+  </g>
+  <!-- Headline -->
+  <text x="80" y="120" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#fdebd0">CATÁLOGO COMPLETO PET AMIGO</text>
+  <text x="80" y="185" font-family="Arial, sans-serif" font-size="48" font-weight="bold" fill="#ffffff">Acessórios, Rações</text>
+  <text x="80" y="242" font-family="Arial, sans-serif" font-size="48" font-weight="bold" fill="#ffffff">&amp; Higiene Completa</text>
+  <text x="80" y="300" font-family="Arial, sans-serif" font-size="22" fill="#e8f8f5">Tudo selecionado para a saúde, conforto e felicidade do seu pet.</text>
+  <rect x="80" y="330" width="270" height="44" rx="22" fill="#e67e22"/>
+  <text x="215" y="358" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#ffffff">A partir de R$ 34,90</text>
+</svg>

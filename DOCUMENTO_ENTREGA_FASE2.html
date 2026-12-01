@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Projeto da Disciplina - Fase 2 - Fundamentos de Sistemas Web</title>
+    <style>
+        @page { size: A4; margin: 18mm; }
+        body {
+            font-family: "Calibri", "Arial", sans-serif;
+            font-size: 11pt;
+            line-height: 1.5;
+            color: #222;
+            margin: 0;
+            padding: 20px;
+        }
+        .header-box {
+            border-bottom: 2px solid #1b4f72;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+        .institution-title {
+            font-size: 14pt;
+            font-weight: bold;
+            color: #1b4f72;
+            text-transform: uppercase;
+        }
+        .doc-title {
+            font-size: 15pt;
+            font-weight: bold;
+            color: #111;
+            text-align: center;
+            margin: 18px 0 12px 0;
+        }
+        .student-box {
+            background-color: #f4f6f9;
+            border-left: 4px solid #1b4f72;
+            padding: 10px 15px;
+            margin-bottom: 20px;
+        }
+        h2 {
+            font-size: 12.5pt;
+            color: #1b4f72;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 4px;
+            margin-top: 22px;
+        }
+        h3 {
+            font-size: 11pt;
+            color: #148f77;
+            margin-top: 14px;
+            margin-bottom: 6px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0;
+            font-size: 10pt;
+        }
+        th, td {
+            border: 1px solid #aaa;
+            padding: 7px 10px;
+            text-align: left;
+        }
+        th {
+            background-color: #e9eef4;
+            color: #1b4f72;
+        }
+        p, li { text-align: justify; }
+        @media print {
+            body { padding: 0; }
+            .no-print { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="no-print" style="background: #148f77; color: white; padding: 12px; text-align: center; font-weight: bold; margin-bottom: 20px; border-radius: 5px;">
+        💡 Para gerar o arquivo PDF oficial da Fase 2, pressione <strong>Ctrl + P</strong> e escolha <em>"Salvar como PDF"</em>.
+    </div>
+
+    <div class="header-box">
+        <div class="institution-title">Pontifícia Universidade Católica do Rio Grande do Sul – PUCRS Online</div>
+        <div><strong>Disciplina:</strong> Fundamentos de Sistemas Web – Fase 2</div>
+    </div>
+
+    <h1 class="doc-title">TEMPLATE PARA ENTREGA DO PROJETO DA DISCIPLINA – FASE 2</h1>
+
+    <div class="student-box">
+        <div><strong>Nome do estudante:</strong> Matheus Kormann</div>
+        <div><strong>Projeto:</strong> Plataforma Online Pet Amigo Petshop (CSS/Bootstrap, JavaScript, Cadastro/Agendamento e Acessibilidade)</div>
+    </div>
+
+    <h2>1. LINKS DE ACESSO AO PROJETO</h2>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 32%;">Recurso</th>
+                <th style="width: 68%;">Link de Acesso</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Link de acesso ao GitHub</strong></td>
+                <td><a href="https://github.com/theKormann/petshop-web">https://github.com/theKormann/petshop-web</a></td>
+            </tr>
+            <tr>
+                <td><strong>Link de acesso ao GitHub Pages</strong></td>
+                <td><a href="https://thekormann.github.io/petshop-web/">https://thekormann.github.io/petshop-web/</a></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>2. AJUSTES REALIZADOS NA TRANSIÇÃO DA FASE 1 PARA A FASE 2</h2>
+    <p>Antes da publicação, o sistema da Fase 1 passou por revisão completa para corrigir limitações estruturais e integrar os requisitos das Aulas 6 a 10:</p>
+    <ul>
+        <li><strong>Modularização em Arquivos Externos:</strong> Separação do CSS em <code>css/estilos.css</code> e da lógica em <code>js/scripts.js</code>, todos comentados por seção.</li>
+        <li><strong>Diagramação Responsiva com Bootstrap 5:</strong> Aplicação de grids (<code>row</code>/<code>col-*</code>), cards uniformes, navbar colapsável mobile e invólucros <code>.table-responsive</code> para evitar quebras horizontais.</li>
+        <li><strong>Ampliação do Formulário de Cadastro e Agendamento:</strong> Inclusão dos campos obrigatórios de <em>endereço completo</em>, <em>sexo do cliente</em> (<code>radio</code>), seleção explícita dos serviços <em>Banho</em> e <em>Tosa</em> (<code>checkbox</code>), método de agendamento (<em>Tele-Busca</em> ou <em>Entrega no Local</em>), calendário (<code>type="date"</code>) bloqueando datas passadas e seletor de horário (<code>type="time"</code>).</li>
+        <li><strong>Acessibilidade Avançada:</strong> Revisão de todos os atributos <code>alt</code> para formato de audiodescrição, barra global de Alto Contraste WCAG AAA, ajuste de fonte (<code>A-</code>/<code>A</code>/<code>A+</code>), leitura por voz (Web Speech API) e regiões <code>aria-live</code>.</li>
+    </ul>
+
+    <h2>3. IMPLEMENTAÇÃO DOS REQUISITOS DA FASE 2</h2>
+
+    <h3>3.1. CSS/Bootstrap, Carrossel e JavaScript com Funções Temporais (Aulas 7, 8 e 9)</h3>
+    <ul>
+        <li><strong>Carrossel de Destaques (<code>index.html</code>):</strong> Bootstrap Carousel com 3 banners vetoriais locais, indicadores, setas e botão de pausa acessível.</li>
+        <li><strong>Funções Temporais (<code>js/scripts.js</code>):</strong> Relógio e status <em>Aberto/Fechado</em> em tempo real (<code>setInterval</code> a cada 1s), contagem regressiva da oferta diária (<code>setInterval</code>), rotação automática de dicas (<code>setInterval</code> a cada 6s) e notificações flutuantes com fechamento automático (<code>setTimeout</code>).</li>
+        <li><strong>Catálogo Dinâmico (<code>produtos.html</code>):</strong> Filtro por categoria, busca textual instantânea e simulador de orçamento.</li>
+    </ul>
+
+    <h3>3.2. Formulário de Cadastro do Cliente, do Pet e Agendamento (Aula 6)</h3>
+    <ul>
+        <li>Disponível em <code>servicos.html</code> com campos variados (<code>text</code>, <code>tel</code>, <code>email</code>, <code>number</code>, <code>date</code>, <code>time</code>, <code>radio</code>, <code>checkbox</code>, <code>select</code>, <code>textarea</code>), <code>placeholder</code>, máscaras automáticas de CPF/telefone, validação de campos obrigatórios (<code>required</code>), cálculo dinâmico do valor estimado e histórico salvo em <code>localStorage</code>.</li>
+    </ul>
+
+    <h3>3.3. Acessibilidade para Deficientes Visuais (Aula 10)</h3>
+    <ul>
+        <li>Atributos <code>alt</code> com audiodescrição detalhada em todas as imagens, botões de leitura por voz individual e global, skip link para o conteúdo principal, foco visível de teclado, modo Alto Contraste e ajuste de fonte persistidos no navegador.</li>
+    </ul>
+</body>
+</html>

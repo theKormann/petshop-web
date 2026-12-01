@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420">
+  <defs>
+    <linearGradient id="bg3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#78281f"/>
+      <stop offset="55%" stop-color="#b03a2e"/>
+      <stop offset="100%" stop-color="#e67e22"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="420" fill="url(#bg3)"/>
+  <circle cx="960" cy="210" r="175" fill="#ffffff" opacity="0.1"/>
+  <!-- Pet Van -->
+  <g transform="translate(760, 125)">
+    <rect x="20" y="30" width="220" height="115" rx="16" fill="#ffffff"/>
+    <path d="M 240 65 L 305 65 L 330 100 L 330 145 L 240 145 Z" fill="#fdebd0"/>
+    <rect x="250" y="75" width="48" height="35" rx="4" fill="#2e86c1"/>
+    <circle cx="85" cy="155" r="28" fill="#1c2833"/>
+    <circle cx="85" cy="155" r="11" fill="#d5dbdb"/>
+    <circle cx="275" cy="155" r="28" fill="#1c2833"/>
+    <circle cx="275" cy="155" r="11" fill="#d5dbdb"/>
+    <!-- Paw logo on van -->
+    <circle cx="130" cy="95" r="14" fill="#e67e22"/>
+    <circle cx="110" cy="73" r="7" fill="#e67e22"/>
+    <circle cx="130" cy="65" r="7" fill="#e67e22"/>
+    <circle cx="150" cy="73" r="7" fill="#e67e22"/>
+  </g>
+  <text x="80" y="120" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#fdebd0">CONFORTO PARA VOCÊ E SEU PET</text>
+  <text x="80" y="185" font-family="Arial, sans-serif" font-size="48" font-weight="bold" fill="#ffffff">Tele-Busca Segura</text>
+  <text x="80" y="242" font-family="Arial, sans-serif" font-size="48" font-weight="bold" fill="#ffffff">ou Entrega no Local</text>
+  <text x="80" y="300" font-family="Arial, sans-serif" font-size="22" fill="#fef5e7">Van climatizada com caixas individuais higienizadas em até 10 km.</text>
+  <rect x="80" y="330" width="320" height="44" rx="22" fill="#ffffff"/>
+  <text x="240" y="358" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#922b21">Escolha o Dia e Horário Agora</text>
+</svg>

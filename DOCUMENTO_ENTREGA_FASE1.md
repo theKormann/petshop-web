@@ -211,3 +211,4 @@ A Fase 1 do Projeto da Disciplina de Fundamentos WEB foi concluída com êxito, 
 - Criação e versionamento de todo o código-fonte, acompanhado do arquivo de ajuda e preparado para publicação no GitHub Pages.
 
 O projeto estabelece uma fundação semântica sólida, acessível e padronizada, pronta para receber na Fase 2 a estilização visual responsiva com CSS/Bootstrap e a interatividade dos formulários com JavaScript.
+
